@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подарунок для Book.ua — Магія Читання</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --book-dark: #1a2a3a;
+            --book-gold: #d4af37;
+            --book-accent: #e67e22;
+            --book-paper: #f9f4ef;
+        }
+
+        body {
+            font-family: 'Comfortaa', cursive;
+            background: linear-gradient(135deg, #e0d2c7 0%, #b7adcf 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: var(--book-dark);
+        }
+
+        .container {
+            perspective: 1000px;
+            width: 90%;
+            max-width: 550px;
+        }
+
+        .card {
+            background-color: var(--book-paper);
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            text-align: center;
+            position: relative;
+            border-bottom: 8px solid var(--book-gold);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: var(--book-dark);
+        }
+
+        #quote-container {
+            min-height: 150px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        #quote-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            line-height: 1.5;
+            font-style: italic;
+            color: #444;
+            transition: opacity 0.3s ease;
+        }
+
+        #quote-author {
+            margin-top: 15px;
+            font-weight: bold;
+            color: var(--book-accent);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .buttons-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-main {
+            background-color: var(--book-dark);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(26, 42, 58, 0.3);
+        }
+
+        .btn-main:hover {
+            background-color: var(--book-accent);
+            transform: translateY(-2px);
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-share {
+            background: none;
+            border: 1px solid #ccc;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            color: #777;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-share:hover {
+            border-color: var(--book-accent);
+            color: var(--book-accent);
+            background-color: rgba(230, 126, 34, 0.05);
+        }
+
+        .book-ua-tag {
+            margin-top: 25px;
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        /* Анімація тексту */
+        .fade {
+            animation: fadeEffect 0.6s ease;
+        }
+
+        @keyframes fadeEffect {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>Натхнення від Book.ua</h1>
+        
+        <div id="quote-container">
+            <p id="quote-text">«Книга — це перепустка у безмежність». Натисніть кнопку, щоб знайти своє сьогоднішнє послання.</p>
+            <div id="quote-author">Порада дня</div>
+        </div>
+
+        <div class="buttons-group">
+            <button class="btn-main" onclick="getNewQuote()">Гортати сторінку</button>
+            
+            <div class="share-buttons">
+                <a id="share-tg" class="btn-share" target="_blank">Telegram</a>
+                <a id="share-tw" class="btn-share" target="_blank">Twitter (X)</a>
+            </div>
+        </div>
+
+        <div class="book-ua-tag">особливий подарунок для book.ua</div>
+    </div>
+</div>
+
+<script>
+    const library = [
+        { text: "«Книга — це дзеркало: якщо в нього дивиться мавпа, воно не може відобразити апостола».", author: "Георг Ліхтенберг" },
+        { text: "«Книги — це унікальна портативна магія».", author: "Стівен Кінг" },
+        { text: "«Люди припиняють мислити, коли припиняють читати».", author: "Дені Дідро" },
+        { text: "«Книги — це кораблі думки, що мандрують хвилями часу».", author: "Френсіс Бекон" },
+        { text: "«Читання — це вікно у світ, воно допомагає бачити далі».", author: "Василь Сухомлинський" },
+        { text: "Сьогодні ідеальний день для того, щоб загубитися в хорошій історії.", author: "Book.ua" },
+        { text: "Кожна прочитана сторінка робить твій світ трішки більшим.", author: "Мудрість Book.ua" }
+    ];
+
+    function updateShareLinks(text) {
+        const encodedText = encodeURIComponent(text + " — Знайдено на Book.ua");
+        document.getElementById('share-tg').href = `https://t.me/share/url?url=https://book.ua&text=${encodedText}`;
+        document.getElementById('share-tw').href = `https://twitter.com/intent/tweet?text=${encodedText}`;
+    }
+
+    function getNewQuote() {
+        const textElem = document.getElementById('quote-text');
+        const authorElem = document.getElementById('quote-author');
+        
+        // Випадковий вибір
+        const randomItem = library[Math.floor(Math.random() * library.length)];
+        
+        // Анімація
+        textElem.parentElement.classList.remove('fade');
+        void textElem.offsetWidth; // скидання анімації
+        textElem.parentElement.classList.add('fade');
+        
+        textElem.innerText = randomItem.text;
+        authorElem.innerText = randomItem.author;
+        
+        updateShareLinks(randomItem.text);
+    }
+
+    // Ініціалізація посилань при завантаженні
+    updateShareLinks(document.getElementById('quote-text').innerText);
+</script>
+
+</body>
+</html>
